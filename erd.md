@@ -5,10 +5,10 @@ erDiagram
 
     owner ||--|{ channel : "has"
     channel ||--o{ video : "streams"
-    video ||--o{ video_tag : "tagged"
-    tag ||--|{ video_tag : ""
-    video ||--o{ video_topic : "tagged"
-    topic ||--|{ video_topic : ""
+    video ||--o{ videotag : "tagged"
+    tag ||--|{ videotag : ""
+    video ||--o{ videotopic : "tagged"
+    topic ||--|{ videotopic : ""
     video ||--o{ chat : "has"
     chat }|--|| author : "written by"
     chat }|--|| message : ""
@@ -40,9 +40,10 @@ erDiagram
         STRING tagName "UK, video: items.snippet.tags"
     }
 
-    video_tag {
-        INT videoNo PK "FK"
-        INT tagNo PK "FK"
+    videotag {
+        INT videotagNo PK
+        INT videoNo "UK, FK"
+        INT tagNo "UK, FK"
     }
 
     topic {
@@ -50,9 +51,10 @@ erDiagram
         STRING topicName "UK, video: items.topicDetails.topicCategories"
     }
 
-    video_topic {
-        INT videoNo PK "FK"
-        INT topicNo PK "FK"
+    videotopic {
+        INT videotopicNo PK
+        INT videoNo "UK, FK"
+        INT topicNo "UK, FK"
     }
 
     author {
